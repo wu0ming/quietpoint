@@ -7,6 +7,12 @@ let pc=new URLSearchParams(location.search).get('role')==='pc',mode=pc?'B':'A';
 let active=null,last=null,wake=null,latest=null;
 const text=(id,s)=>$(id).textContent=s;
 const show=(id,on)=>$(id).hidden=!on;
+// Optional placement presets use the local fragment, outside the request URL.
+const presets=new URLSearchParams(location.hash.slice(1));
+for(const [key,id,min,max] of [['d','dist',.2,15],['a','angle',-90,90]]){
+ const v=presets.get(key);
+ if(v!==null&&v.trim()&&Number.isFinite(+v)&&+v>=min&&+v<=max)$(id).value=String(+v);
+}
 function geometry(){
  const d=+$('dist').value,a=+$('angle').value;
  if(!Number.isFinite(a)||a< -90||a>90||!$('angle').value||!(d>=.2&&d<=15)){text('model','距离可填 0.2 至 15 米，角度可填 −90 至 90 度。');return null}
@@ -190,7 +196,7 @@ function results(r,err){
    }
   }
  }
- text('saveHint','请先保存。本页关闭或开始新录音后，未保存的数据将丢失。');show('share',!!navigator.share);plot();
+ text('saveHint',err?'请先保存 WAV 以便复查。':'保存分析仅含数据，保存 WAV 含原声。关页或重录前请先保存。');show('share',!!navigator.share);plot();
  if(mobile)$('result').scrollIntoView({block:'start',behavior:'smooth'});
 }
 async function handle(a,fs,meta={},err=''){
