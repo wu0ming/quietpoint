@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1623"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>静点 · 枕边低频实验室</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+<div class="brand"><span class="logo"><i></i><i></i><i></i><i></i><i></i></span><b>静点</b><span>QuietPoint</span></div>
+<div class="private">录音留在本机</div>
+</header>
+<main>
+<nav id="roles"><button id="phone" aria-pressed="true">手机录制</button><button id="pc" aria-pressed="false">电脑发声</button></nav>
+<div class="grid">
+<section class="work">
+<div class="tabs" id="modes"><button data-mode="A" aria-pressed="true">环境声</button><button data-mode="B">外放测试</button><button data-mode="C">传播延迟</button></div>
+<div class="copy">
+<h1 id="title">枕边录一分钟</h1><p id="lead">听见轰鸣时，手机放在耳朵平时的位置，电脑保持安静。录制结束后自动分析。</p></div>
+<div class="screen">
+<div class="row screenTop"><span id="flag">准备录音</span><span id="format">单声道 WAV</span></div>
+<div id="timer" role="timer">01:00</div>
+<canvas id="scope" aria-label="实时音频波形，录音或播放时显示"></canvas>
+<div id="progress"><span></span></div>
+<div id="caption" aria-live="polite">重点检查 48.8 Hz 附近的低频</div>
+</div>
+<div id="position" class="row field"><label for="location">采集位置</label><select id="location"><option>枕边原位</option><option>枕边左移 40 厘米</option><option>枕边右移 40 厘米</option><option>枕边复测</option><option>电脑前 0.5 米</option><option>窗边</option><option>墙边</option><option>设备开启</option><option>设备关闭</option></select></div>
+<div id="ref" hidden class="row field"><label for="near">近点距离（米）</label><input id="near" type="number" inputmode="decimal" min=".2" max="1.5" step=".01" value="0.50"></div>
+<label id="confirm" hidden><input type="checkbox" id="safe"> 已断开耳机，电脑外放音量较低，手机正在录音</label>
+<div class="actions"><button id="start" class="primary">开始录音</button><button id="load">导入录音</button><input type="file" id="file" hidden accept="audio/*,.m4a,.wav,.mp3,.aac,.flac,.mp4,.json"></div>
+<p id="notice" role="status">仅在点按后开启麦克风，请保持屏幕常亮。</p>
+<div id="alternative" hidden><button id="external">试用系统录音机</button><input type="file" id="direct" hidden accept="audio/*" capture="user"><p>若只出现文件列表，请先用系统录音机保存原文件，再点“导入录音”。</p></div>
+</section>
+<div class="side">
+<section id="result" hidden>
+<div class="row"><h2 id="resultLabel">本次结果</h2><small id="source"></small></div>
+<h3 id="headline"></h3><canvas id="spectrum" aria-label="20 至 200 Hz 录音频谱"></canvas>
+<div id="metrics"></div><p id="advice"></p>
+<div class="exports"><button id="wav">保存 WAV</button><button id="json">保存分析</button><button id="share">分享</button></div>
+<p id="saveHint">录音只在当前页面保留，请在新录音或关页前保存。</p>
+</section>
+<section id="guide">
+<div class="row"><h2 id="how">第一次怎么测</h2><span id="stepTag">只用手机</span></div>
+<div id="diagram">
+<svg viewBox="0 0 344 150" role="img" aria-label="电脑与测量位置的俯视示意，可调节方向">
+<defs><pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" fill="none" stroke="#263d50"/></pattern></defs>
+<rect width="344" height="150" fill="url(#grid)"/><path d="M172 34V138" stroke="#698397" stroke-dasharray="4 5"/><path id="ray" stroke="#7de3cb" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="146" y="13" width="52" height="20" rx="4" fill="#22435a" stroke="#87a7bd" stroke-width="2"/><path d="M142 35H202" stroke="#87a7bd" stroke-linecap="round" stroke-width="4"/>
+<circle cx="153" cy="31" r="3" fill="#75e5c9"/><circle cx="191" cy="31" r="3" fill="#75e5c9"/>
+<text x="211" y="24" font-size="13" fill="#d0e2ee">电脑</text>
+<g id="pillow"><rect x="-25" y="-14" width="50" height="28" rx="9" fill="#194f4c" stroke="#75e5c9" stroke-width="2"/><text text-anchor="middle" y="5" font-size="14" fill="#d3fff2">枕边</text></g></svg></div>
+<div class="roomFields"><label>直线距离（米）<input id="dist" type="number" min="0.20" max="15" step="0.05" inputmode="decimal" value="2"></label><label>向右偏角（度）<input id="angle" type="number" min="-90" max="90" step="1" value="0"></label></div>
+<p id="model"></p>
+<ol id="steps"></ol>
+</section>
+<details><summary>录音质量与隐私</summary>
+<p>页面请求关闭回声消除、自动增益和降噪。具体能力由手机和浏览器决定，系统仍可能过滤低频。录音时保持前台，关闭蓝牙耳机与其他录音程序。</p>
+<p id="settings">麦克风状态将在授权后显示。</p>
+<p>录音与分析只在浏览器处理。下载的分析文件含频谱、测点、时间与检出指标，不包含原声。仅在主动分享或发送文件时离开设备。</p>
+<p>若浏览器不支持录音或被拒绝，请用手机自带录音机录制，再选择“导入录音”。优先用系统浏览器或 Chrome 打开本站。</p>
+</details>
+<details><summary>时间码能测到什么</summary>
+<p>同一段录音中的三组扫频标记先后对应近点、枕边、近点。近点两次测量用来估计播放与录制设备的时钟偏差。枕边比近点多用的时间，加上近点距离 ÷ 343 m/s，得到单程声学传播时间的估计。</p>
+<p>这是扫频声的传播估计。墙面反射、距离误差、手机切换麦克风、时钟突变都可能带来偏差。组内波动是重复性指标，无法覆盖全部误差。不能代替 48.8 Hz 的实际相位校准，也测不到应用按键至手机录到声音的完整系统延迟。</p>
+</details>
+</div>
+</div>
+</main><footer>QuietPoint &nbsp; · &nbsp; 本地音频分析 &nbsp; / &nbsp; 测量模式，不持续发出抵消声</footer>
+<script src="acoustics.js"></script><script src="app.js"></script></body></html>

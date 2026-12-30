@@ -1,0 +1,14 @@
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.aac
+*.ogg
+*.opus
+*.webm
+*.mp4
+QP-*.json
+*.txt
+.env*
+node_modules/
+
